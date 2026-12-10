@@ -302,14 +302,15 @@
     var info = planInfo(fieldValue('plan'));
     var lines = [L.head, ''];
     function add(label, value) { if (value) lines.push(label + ': ' + value); }
+    function addLtr(label, value) { if (value) lines.push(label + ': ' + '\u2066' + value + '\u2069'); }
     add(L.name, fieldValue('name'));
-    add(L.wa, phoneIntl());
-    add(L.email, fieldValue('email'));
+    addLtr(L.wa, phoneIntl());
+    addLtr(L.email, fieldValue('email'));
     add(L.role, fieldValue('role'));
     add(L.country, fieldValue('country'));
     add(L.cvlang, fieldValue('cvlang'));
     add(L.plan, info.name + (info.price && info.price !== '—' ? ' (' + info.price + ')' : ''));
-    add(L.ad, fieldValue('ad'));
+    addLtr(L.ad, fieldValue('ad'));
     add(L.notes, fieldValue('notes'));
     var cv = fieldValue('cv');
     if (cv) {
