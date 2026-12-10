@@ -339,6 +339,37 @@ body.nav-open .nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07
 }
 .footer-bottom p{margin:0;max-width:70ch}
 
+/* ---------- before / after: arabic sample ---------- */
+.ba-doc[dir="rtl"]{font-size:.8rem;line-height:1.75;text-align:right}
+.ba-doc[dir="rtl"] .ba-photo{float:left;margin:0 8px 8px 0}
+.doc-title{margin:0 0 4px;font-weight:800;font-size:.98rem;color:var(--ink);letter-spacing:0}
+.doc-name{margin:0;font-weight:800;font-size:.98rem;color:var(--ink);letter-spacing:0}
+.doc-meta{margin:2px 0 0;font-size:.72rem;color:#5B6678;line-height:1.6}
+.mess-two{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;margin:10px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+.mess-side{padding-inline-start:10px;border-inline-start:1px solid var(--line)}
+.mess-main{min-width:0}
+.mess-main .doc-t{margin:0}
+.ba-skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 10px}
+.ba-skill-grid span{
+  border:1px solid var(--line-2);background:#EFEBE1;color:#4A5468;
+  font-size:.66rem;padding:4px 2px;text-align:center;border-radius:3px;
+}
+.clean-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.doc-fake{
+  font-size:.62rem;font-weight:700;color:#8C6A16;background:#FFF2CC;
+  border:1px dashed var(--accent-deep);border-radius:999px;padding:.12em .55em;white-space:nowrap;
+}
+.exp-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0}
+.exp-line .doc-date{float:none}
+.parse-out[dir="rtl"]{direction:rtl;text-align:right;font-family:var(--sans);word-break:normal;overflow-wrap:anywhere;line-height:1.9}
+.parse-out[dir="rtl"] .parse-label{direction:ltr;unicode-bidi:isolate;margin-inline-end:.4em}
+
+@media (max-width:480px){
+  .mess-two{grid-template-columns:1fr}
+  .mess-side{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:8px}
+  .ba-skill-grid{grid-template-columns:repeat(2,1fr)}
+}
+
 /* ---------- RTL ---------- */
 html[lang="ar"] body{font-family:var(--ar)}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0;line-height:1.35}
