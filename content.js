@@ -185,6 +185,8 @@ const I18N_EN = {
   "req.cv": "Paste your CV text (optional)",
   "req.cvNote": "This page can't upload files. Your CV file goes on WhatsApp or by email right after you send the message, and the pasted text is only a head start.",
   "req.notes": "Anything else? (optional)",
+  "req.ccLabel": "Country code",
+  "req.errPhone": "That number looks incomplete. Write it without the country code, e.g. 05x xxx xxxx.",
   "req.err": "Please add your name, WhatsApp number and the role you're targeting.",
   "req.submit": "Build my request",
   "req.note": "Reply time: [REPLY_TIME].",
@@ -215,7 +217,7 @@ const I18N_EN = {
   "foot.disclaimer": "Marktex is an independent CV editing service. We are not a recruitment agency, we don't submit applications for you, and we don't promise interviews or job offers.",
   "foot.rights": "© 2026 Marktex. All rights reserved.",
   "req.namePh": "Your name as it appears on the CV",
-  "req.waPh": "International format, e.g. 9665xxxxxxxx",
+  "req.waPh": "05x xxx xxxx",
   "req.emailPh": "name@example.com",
   "req.rolePh": "e.g. Procurement Officer",
   "req.adPh": "Paste the job link, or the text of the ad",
@@ -349,3 +351,34 @@ const SAMPLE = {
     },
   },
 };
+
+/* =====================================================================
+   مفاتيح الدول في خانة رقم الواتساب
+   الأول في القائمة هو الافتراضي (السعودية لأن السوق الأساسي خليجي).
+   لو عايز تزوّد دولة: ضيف سطر جديد بنفس الشكل، والتاني = مفتاح الدولة.
+   ===================================================================== */
+
+const COUNTRIES = [
+  { dial: "966", ar: "السعودية", en: "Saudi Arabia" },
+  { dial: "971", ar: "الإمارات", en: "UAE" },
+  { dial: "965", ar: "الكويت", en: "Kuwait" },
+  { dial: "974", ar: "قطر", en: "Qatar" },
+  { dial: "973", ar: "البحرين", en: "Bahrain" },
+  { dial: "968", ar: "عمان", en: "Oman" },
+  { dial: "20", ar: "مصر", en: "Egypt" },
+  { dial: "962", ar: "الأردن", en: "Jordan" },
+  { dial: "961", ar: "لبنان", en: "Lebanon" },
+  { dial: "963", ar: "سوريا", en: "Syria" },
+  { dial: "964", ar: "العراق", en: "Iraq" },
+  { dial: "970", ar: "فلسطين", en: "Palestine" },
+  { dial: "967", ar: "اليمن", en: "Yemen" },
+  { dial: "249", ar: "السودان", en: "Sudan" },
+  { dial: "218", ar: "ليبيا", en: "Libya" },
+  { dial: "216", ar: "تونس", en: "Tunisia" },
+  { dial: "213", ar: "الجزائر", en: "Algeria" },
+  { dial: "212", ar: "المغرب", en: "Morocco" },
+  { dial: "222", ar: "موريتانيا", en: "Mauritania" },
+  { dial: "252", ar: "الصومال", en: "Somalia" },
+  { dial: "253", ar: "جيبوتي", en: "Djibouti" },
+  { dial: "269", ar: "جزر القمر", en: "Comoros" },
+];
