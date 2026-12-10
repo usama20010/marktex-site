@@ -249,7 +249,7 @@
       cv: lang === 'ar' ? 'نص السيرة' : 'CV text',
       notes: lang === 'ar' ? 'ملاحظات' : 'Notes',
       next: lang === 'ar' ? 'هبعت ملف السيرة في المحادثة بعد الرسالة دي.' : 'I will send the CV file in this chat after this message.',
-      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق والسعر → التسليم خلال' : 'Next: confirm scope and price → delivery within'
+      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق والسعر → التسليم:' : 'Next: confirm scope and price → delivery:'
     };
     var info = planInfo(fieldValue('plan'));
     var lines = [L.head, ''];
