@@ -57,7 +57,10 @@
         var span = document.createElement('span');
         if (value) {
           span.className = 'ph-filled';
-          span.setAttribute('dir', /[\u0600-\u06FF]/.test(value) ? 'rtl' : 'ltr');
+          var isAr = /[\u0600-\u06FF]/.test(value);
+          span.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+          span.style.direction = isAr ? 'rtl' : 'ltr';
+          span.style.unicodeBidi = 'isolate';
           span.textContent = value;
         } else {
           span.className = 'ph';
