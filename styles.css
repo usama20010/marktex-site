@@ -341,7 +341,9 @@ body.nav-open .nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07
 
 /* ---------- before / after: arabic sample ---------- */
 .ba-doc[dir="rtl"]{font-size:.8rem;line-height:1.75;text-align:right}
+.ba-doc[dir="ltr"]{font-size:.8rem;line-height:1.7;text-align:left}
 .ba-doc[dir="rtl"] .ba-photo{float:left;margin:0 8px 8px 0}
+.ba-doc[dir="ltr"] .ba-photo{float:right;margin:0 0 8px 8px}
 .doc-title{margin:0 0 4px;font-weight:800;font-size:.98rem;color:var(--ink);letter-spacing:0}
 .doc-name{margin:0;font-weight:800;font-size:.98rem;color:var(--ink);letter-spacing:0}
 .doc-meta{margin:2px 0 0;font-size:.72rem;color:#5B6678;line-height:1.6}
