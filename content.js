@@ -37,7 +37,7 @@ const CONFIG = {
   // مدة التسليم، مثال: "48 hours"
   TURNAROUND: "",
   // مدة الرد على رسايل واتساب، مثال: "a few hours"
-  REPLY_TIME: "",
+  REPLY_TIME: { en: "Within minutes of your request", ar: "خلال دقائق من إرسال الطلب" },
   // عدد التعديلات المجانية في كل باقة
   REVISIONS_1: "",
   REVISIONS_2: "",
@@ -187,7 +187,7 @@ const I18N_EN = {
   "req.notes": "Anything else? (optional)",
   "req.err": "Please add your name, WhatsApp number and the role you're targeting.",
   "req.submit": "Build my request",
-  "req.note": "We usually reply within [REPLY_TIME].",
+  "req.note": "Reply time: [REPLY_TIME].",
   "req.sumTitle": "Your request",
   "req.sumPlan": "Package",
   "req.sumPrice": "Price",
