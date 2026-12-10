@@ -225,66 +225,127 @@ const I18N_EN = {
 
 /* =====================================================================
    نموذج "قبل / بعد" — بيانات وهمية للتوضيح فقط
-   النص ده هو اللي بيظهر جوه المربعين في قسم "قبل وبعد".
+   نسختين لنفس الشخص الوهمي: عربي (ar) وإنجليزي (en).
+   الموقع بيختار النسخة حسب لغة الزائر، والاتجاه بيتبدل معاها.
    ممنوع تحط هنا سيرة عميل حقيقي: النموذج بيظهر لأي زائر.
    ===================================================================== */
 
 const SAMPLE = {
-  before: {
-    docTitle: "السيرة الذاتية",
-    name: "سامي عبد الله",
-    meta: [
-      "معلومات شخصية: متزوج · الرياض",
-      "الهاتف: 05xxxxxxxx",
-      "البريد: sami@example.com",
-    ],
-    sideTitle: "الهوايات",
-    side: ["القراءة", "كرة القدم", "السفر"],
-    block:
-      "خبراتي: عملت في شركة كبيرة في مجال المشتريات لمدة ست سنوات، وكنت مسؤول عن التعاقدات والموردين والميزانية والتقارير الشهرية للإدارة، وأيضًا متابعة المخزون وتقييم أداء الموردين كل ربع سنة.",
-    tableTitle: "المهارات",
-    table: ["Word", "Excel", "التواصل", "العمل الجماعي", "إدارة الوقت", "القيادة", "التقارير", "البريد الإلكتروني", "الطباعة السريعة"],
-    footer: [
-      "التعليم: بكالوريوس تجارة، تخرّج 2016",
-      "الهدف الوظيفي: الحصول على وظيفة مناسبة في مجال المشتريات",
-    ],
-    parsed: "سامي، الرياض، الهوايات، المشتريات، 2016، التعاقدات، بكالوريوس، Excel …",
+  ar: {
+    before: {
+      docTitle: "السيرة الذاتية",
+      name: "سامي عبد الله",
+      meta: [
+        "معلومات شخصية: متزوج · الرياض",
+        "الهاتف: 05xxxxxxxx",
+        "البريد: sami@example.com",
+      ],
+      sideTitle: "الهوايات",
+      side: ["القراءة", "كرة القدم", "السفر"],
+      block:
+        "خبراتي: عملت في شركة كبيرة في مجال المشتريات لمدة ست سنوات، وكنت مسؤول عن التعاقدات والموردين والميزانية والتقارير الشهرية للإدارة، وأيضًا متابعة المخزون وتقييم أداء الموردين كل ربع سنة.",
+      tableTitle: "المهارات",
+      table: ["Word", "Excel", "التواصل", "العمل الجماعي", "إدارة الوقت", "القيادة", "التقارير", "البريد الإلكتروني", "الطباعة السريعة"],
+      footer: [
+        "التعليم: بكالوريوس تجارة، تخرّج 2016",
+        "الهدف الوظيفي: الحصول على وظيفة مناسبة في مجال المشتريات",
+      ],
+      parsed: "سامي، الرياض، الهوايات، المشتريات، 2016، التعاقدات، بكالوريوس، Excel …",
+    },
+    after: {
+      fakeTag: "نموذج وهمي",
+      name: "سامي عبد الله",
+      role: "أخصائي مشتريات · الرياض، السعودية",
+      sections: [
+        {
+          title: "الملخص",
+          text:
+            "أخصائي مشتريات بخبرة ست سنوات في سلاسل توريد السلع الاستهلاكية، تشمل ضبط التكاليف والتفاوض مع الموردين وإدارة العقود.",
+        },
+        {
+          title: "الخبرة",
+          type: "exp",
+          items: [
+            {
+              title: "أخصائي مشتريات",
+              org: "شركة تجارية (نموذج)، الرياض",
+              period: "من 2021 إلى الآن",
+              bullets: [
+                "أدار ضبط التكاليف على مصاريف التغليف، وأعاد التفاوض على عقدين مع الموردين.",
+                "أدار المناقصات وتقييم الموردين لمركز التوزيع في الرياض.",
+              ],
+            },
+          ],
+        },
+        {
+          title: "المهارات",
+          text: "ضبط التكاليف · التفاوض مع الموردين · إدارة العقود · المناقصات · تخطيط المخزون · SAP",
+        },
+        {
+          title: "التعليم",
+          text: "بكالوريوس إدارة أعمال — جامعة (نموذج)، تخرّج 2019",
+        },
+      ],
+      parsed: "البيانات ✓، الخبرة ✓، التعليم ✓، المهارات ✓",
+    },
   },
 
-  after: {
-    fakeTag: "نموذج وهمي",
-    name: "سامي عبد الله",
-    role: "أخصائي مشتريات · الرياض، السعودية",
-    sections: [
-      {
-        title: "الملخص",
-        text:
-          "أخصائي مشتريات بخبرة ست سنوات في سلاسل توريد السلع الاستهلاكية، تشمل ضبط التكاليف والتفاوض مع الموردين وإدارة العقود.",
-      },
-      {
-        title: "الخبرة",
-        type: "exp",
-        items: [
-          {
-            title: "أخصائي مشتريات",
-            org: "شركة تجارية (نموذج)، الرياض",
-            period: "من 2021 إلى الآن",
-            bullets: [
-              "أدار ضبط التكاليف على مصاريف التغليف، وأعاد التفاوض على عقدين مع الموردين.",
-              "أدار المناقصات وتقييم الموردين لمركز التوزيع في الرياض.",
-            ],
-          },
-        ],
-      },
-      {
-        title: "المهارات",
-        text: "ضبط التكاليف · التفاوض مع الموردين · إدارة العقود · المناقصات · تخطيط المخزون · SAP",
-      },
-      {
-        title: "التعليم",
-        text: "بكالوريوس إدارة أعمال — جامعة (نموذج)، تخرّج 2019",
-      },
-    ],
-    parsed: "البيانات ✓، الخبرة ✓، التعليم ✓، المهارات ✓",
+  en: {
+    before: {
+      docTitle: "Curriculum Vitae",
+      name: "Sami Abdullah",
+      meta: [
+        "Personal: married · Riyadh",
+        "Phone: 05xxxxxxxx",
+        "Email: sami@example.com",
+      ],
+      sideTitle: "Hobbies",
+      side: ["Reading", "Football", "Travel"],
+      block:
+        "My experience: I worked at a large company in procurement for six years, and I was responsible for contracts, suppliers, budget and the monthly reports for management, as well as stock follow-up and supplier performance reviews every quarter.",
+      tableTitle: "Skills",
+      table: ["Word", "Excel", "Communication", "Teamwork", "Time management", "Leadership", "Reporting", "Email", "Fast typing"],
+      footer: [
+        "Education: BSc Commerce, graduated 2016",
+        "Objective: to find a suitable role in procurement",
+      ],
+      parsed: "Sami, Riyadh, Hobbies, Procurement, 2016, Contracts, BSc, Excel …",
+    },
+    after: {
+      fakeTag: "Sample",
+      name: "Sami Abdullah",
+      role: "Procurement Officer · Riyadh, Saudi Arabia",
+      sections: [
+        {
+          title: "SUMMARY",
+          text:
+            "Procurement officer with six years in FMCG supply chains, covering cost control, supplier negotiation and contract management.",
+        },
+        {
+          title: "EXPERIENCE",
+          type: "exp",
+          items: [
+            {
+              title: "Procurement Officer",
+              org: "Example Trading Co., Riyadh",
+              period: "2021 – present",
+              bullets: [
+                "Ran cost control on packaging spend and renegotiated two supplier contracts.",
+                "Managed tenders and supplier evaluation for the Riyadh distribution hub.",
+              ],
+            },
+          ],
+        },
+        {
+          title: "SKILLS",
+          text: "Cost control · Supplier negotiation · Contract management · Tenders · Inventory planning · SAP",
+        },
+        {
+          title: "EDUCATION",
+          text: "BSc, Business Administration — Example University, 2019",
+        },
+      ],
+      parsed: "Contact ✓, Experience ✓, Education ✓, Skills ✓",
+    },
   },
 };
