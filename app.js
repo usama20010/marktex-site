@@ -57,6 +57,7 @@
         var span = document.createElement('span');
         if (value) {
           span.className = 'ph-filled';
+          span.setAttribute('dir', 'auto');
           span.textContent = value;
         } else {
           span.className = 'ph';
