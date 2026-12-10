@@ -29,14 +29,28 @@ marktex-site/
 | `FORM_URL_EN` | نسخة إنجليزية من الفورم (اختياري) | `https://tally.so/r/def456` |
 | `PRICE_1` `PRICE_2` `PRICE_3` | الأسعار أرقام بس | `29` |
 | `CURRENCY` | العملة | `USD` |
-| `TURNAROUND` | مدة التسليم | `48 hours` |
-| `REPLY_TIME` | مدة الرد | `a few hours` |
+| `TURNAROUND` | مدة التسليم، **من غير** كلمة "خلال" | `1 day` / `يوم واحد` |
+| `REPLY_TIME` | مدة الرد، **من غير** كلمة "خلال" | `minutes of your request` |
 | `REVISIONS_1/2/3` | عدد التعديلات المجانية في كل باقة | `2` |
 | `CV_VERSIONS` | عدد النسخ في باقة الخليج | `3` |
 | `COMPANY_LEGAL_NAME` | الاسم القانوني زي السجل | `Marktex LLC` |
 | `DATA_POLICY` | سطر سياسة الخصوصية | `We delete your file 30 days after delivery.` |
 
 أي خانة تقدر تكتبها نص واحد، أو نسخة لكل لغة: `TURNAROUND: { en: "48 hours", ar: "48 ساعة" }`.
+
+### أسماء الباقات
+
+`PACKAGES` في `content.js` هو المصدر الوحيد لاسم الباقة: الاسم اللي بيظهر في كروت الباقات، وفي ملخص الطلب، وفي سطر "الباقة المطلوبة" جوه رسالة الواتساب. عدّل الاسم هناك وبس، ومتعدّلوش في `index.html` عشان الاسمين ميتعارضوش.
+
+السعر بيتضاف جنب الاسم في الرسالة لوحده أول ما تحط `PRICE_1/2/3` و `CURRENCY`.
+
+### كارت السيفي في أول الصفحة (الهيرو)
+
+الرسمة كلها CSS: مفيش صور ولا خطوط خارجية، فمفيش أي تحميل زيادة. نص الكارت في كائن `HERO_DOC` في `content.js`، وفيه نسختين `ar` و `en` بيتنقل بينهم مع زرار اللغة.
+
+- علامة `[[ ]]` حوالي أي كلمة بتخليها مبروزة بلون الهوية (زي `[[ضبط التكاليف]]`). استخدمها للكلمات المفتاحية اللي عايز العميل يشوفها.
+- سطر السكان الضوئي (`.scan`) متحرك بـCSS وبيلف على الكارت. بيتوقف لوحده لو جهاز الزائر مفعّل فيه "تقليل الحركة".
+- بادج `ATS ✓` الأخضر وسطر "اللي البرنامج بيقراه فعليًا" والشيبس اللي تحته كلهم من نفس الكائن.
 
 ### مفاتيح الدول في خانة الواتساب
 
@@ -54,9 +68,11 @@ marktex-site/
 
 النص العربي الأساسي جوه `index.html` (كل عنصر عليه `data-i18n="key"`). الترجمة الإنجليزية كلها في كائن `I18N_EN` في نفس `content.js`. عدّل العربي في `index.html`، والإنجليزي في `content.js`.
 
-## 2) الـ placeholders اللي محتاجة تعبئة (17)
+## 2) الـ placeholders اللي محتاجة تعبئة (14)
 
-`WHATSAPP` · `EMAIL` · `LINKEDIN_URL` · `FORM_URL` · `FORM_URL_EN` · `PRICE_1` · `PRICE_2` · `PRICE_3` · `CURRENCY` · `TURNAROUND` · `REPLY_TIME` · `REVISIONS_1` · `REVISIONS_2` · `REVISIONS_3` · `CV_VERSIONS` · `COMPANY_LEGAL_NAME` · `DATA_POLICY`
+**اتعبّت خلاص في المصدر** (مش محتاجة تتكتب تاني مع كل تحديث): `WHATSAPP` = `201154061706` · `REPLY_TIME` = `دقائق من إرسال الطلب` · `TURNAROUND` = `يوم واحد`.
+
+الباقي (14): `EMAIL` · `LINKEDIN_URL` · `FORM_URL` · `FORM_URL_EN` · `PRICE_1` · `PRICE_2` · `PRICE_3` · `CURRENCY` · `REVISIONS_1` · `REVISIONS_2` · `REVISIONS_3` · `CV_VERSIONS` · `COMPANY_LEGAL_NAME` · `DATA_POLICY`
 
 الموقع بيقولك كام واحد لسه فاضي: افتحه وشوف الشرائح الصفرا، أو دوّر في `index.html` على `[`.
 
