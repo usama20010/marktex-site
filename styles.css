@@ -74,7 +74,7 @@ a{color:inherit}
   font-family:var(--mono);font-size:.82em;font-weight:600;line-height:1.5;
   direction:ltr;unicode-bidi:isolate;white-space:nowrap;
 }
-.ph-filled{direction:inherit;unicode-bidi:normal}
+.ph-filled{direction:ltr;unicode-bidi:isolate}
 
 /* ---------- header ---------- */
 .site-header{
