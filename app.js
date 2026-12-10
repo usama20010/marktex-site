@@ -57,7 +57,7 @@
         var span = document.createElement('span');
         if (value) {
           span.className = 'ph-filled';
-          span.setAttribute('dir', 'auto');
+          span.setAttribute('dir', /[\u0600-\u06FF]/.test(value) ? 'rtl' : 'ltr');
           span.textContent = value;
         } else {
           span.className = 'ph';
