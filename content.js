@@ -34,10 +34,13 @@ const CONFIG = {
   FORM_URL_EN: "",
 
   /* ---- مدد ووعود الخدمة ------------------------------------------- */
-  // مدة التسليم، مثال: "48 hours"
-  TURNAROUND: { en: "Within 1 day", ar: "خلال يوم" },
-  // مدة الرد على رسايل واتساب، مثال: "a few hours"
-  REPLY_TIME: { en: "Within minutes of your request", ar: "خلال دقائق من إرسال الطلب" },
+  // مهم: القيمتين دول بيتحطوا جوه جملة جاهزة فيها "خلال" و "within"،
+  // فاكتب المدة بس من غير "خلال" ولا "within" (مثال: "يوم واحد" / "1 day")
+  // عشان الجملة متطلعش "التسليم خلال خلال يوم".
+  // مدة التسليم
+  TURNAROUND: { ar: "يوم واحد", en: "1 day" },
+  // مدة الرد على رسايل واتساب
+  REPLY_TIME: { ar: "دقائق من إرسال الطلب", en: "minutes of your request" },
   // عدد التعديلات المجانية في كل باقة
   REVISIONS_1: "",
   REVISIONS_2: "",
@@ -70,7 +73,7 @@ const I18N_EN = {
   "hero.sub": "Marktex rebuilds your CV in a clean, ATS-readable format and lines it up with the job you're applying for. Edited by a human, delivered as Word and PDF, in Arabic or English.",
   "hero.cta1": "Send your CV on WhatsApp",
   "hero.cta2": "See packages",
-  "hero.micro": "Built for Saudi and UAE hiring · delivery time: [TURNAROUND] · we are not a recruitment agency",
+  "hero.micro": "Built for Saudi and UAE hiring · delivery within [TURNAROUND] · we are not a recruitment agency",
   "demo.label": "What the software actually reads",
   "hero.strip1": "Arabic and English CVs",
   "hero.strip2": "Word and PDF files",
@@ -104,7 +107,6 @@ const I18N_EN = {
   "price.kicker": "Packages",
   "price.title": "Pick the level of help you need.",
   "price.lead": "Prices are in [CURRENCY]. Nothing is charged on this site: we agree the scope and the price with you on WhatsApp first.",
-  "p1.name": "CV Rebuild",
   "p1.desc": "One CV, rebuilt to be read by software.",
   "p1.f1": "Single-column, ATS-safe layout",
   "p1.f2": "Standard headings and date format",
@@ -113,14 +115,12 @@ const I18N_EN = {
   "p1.f5": "Arabic or English",
   "p.cta": "Choose this package",
   "price.rec": "Recommended",
-  "p2.name": "CV + Target Role",
   "p2.desc": "Rebuilt and aligned to the job you're going for.",
   "p2.f1": "Everything in CV Rebuild",
   "p2.f2": "Keywords aligned to one job ad",
   "p2.f3": "Summary and bullets rewritten",
   "p2.f4": "Cover letter in the same format",
   "p2.f5": "Free revisions: [REVISIONS_2]",
-  "p3.name": "Gulf Job Pack",
   "p3.desc": "For an active search across several roles.",
   "p3.f1": "Everything in CV + Target Role",
   "p3.f2": "Versions for different roles: [CV_VERSIONS]",
@@ -189,7 +189,7 @@ const I18N_EN = {
   "req.errPhone": "That number looks incomplete. Write it without the country code, e.g. 05x xxx xxxx.",
   "req.err": "Please add your name, WhatsApp number and the role you're targeting.",
   "req.submit": "Build my request",
-  "req.note": "Reply time: [REPLY_TIME].",
+  "req.note": "We usually reply within [REPLY_TIME].",
   "req.sumTitle": "Your request",
   "req.sumPlan": "Package",
   "req.sumPrice": "Price",
@@ -197,7 +197,7 @@ const I18N_EN = {
   "req.next1": "Send the message. Attach your CV file in the same chat.",
   "req.hostedStep1": "Fill in the form and attach your CV file there.",
   "req.next2": "We confirm the scope and the price with you.",
-  "req.next3": "Delivery: [TURNAROUND] from confirming the request.",
+  "req.next3": "Delivery within [TURNAROUND] of confirming the request.",
   "req.payNote": "Nothing is charged on this site. We agree the scope and price on WhatsApp, then you pay directly.",
   "req.ready": "Your message is ready",
   "req.readyLead": "Send it on WhatsApp or by email, then attach your CV file in the same place. Everything you typed is already in the message.",
@@ -223,6 +223,18 @@ const I18N_EN = {
   "req.adPh": "Paste the job link, or the text of the ad",
   "req.cvPh": "You can paste the text here to save a step, or just send the file on WhatsApp after this.",
   "req.notesPh": "Deadline, interview date, anything we should know",
+};
+
+/* =====================================================================
+   أسماء الباقات — المصدر الوحيد للاسم.
+   الاسم هنا هو اللي بيظهر في كروت الباقات، وفي ملخص الطلب،
+   وفي الرسالة اللي بتوصل على واتساب. عدّله هنا وبس.
+   ===================================================================== */
+
+const PACKAGES = {
+  1: { ar: "إعادة بناء السيرة", en: "CV Rebuild" },
+  2: { ar: "السيرة + الوظيفة المستهدفة", en: "CV + Target Role" },
+  3: { ar: "حزمة البحث في الخليج", en: "Gulf Job Pack" },
 };
 
 /* =====================================================================
@@ -349,6 +361,61 @@ const SAMPLE = {
       ],
       parsed: "Contact ✓, Experience ✓, Education ✓, Skills ✓",
     },
+  },
+};
+
+/* =====================================================================
+   كارت السيفي في أول الصفحة (الهيرو)
+   الرسمة كلها CSS، والنص هنا بيتغيّر مع اللغة.
+   علامة [[ ]] حوالي الكلمة بتخليها مبروزة بلون الهوية (كلمة مفتاحية).
+   ===================================================================== */
+
+const HERO_DOC = {
+  ar: {
+    initials: "SA",
+    name: "سامي عبد الله",
+    role: "أخصائي مشتريات · الرياض",
+    sections: [
+      {
+        h: "الخبرة",
+        lines: [
+          "أدار [[ضبط التكاليف]] على مصاريف التغليف وأعاد [[التفاوض مع الموردين]].",
+          "أدار [[المناقصات]] وتقييم الموردين لمركز التوزيع.",
+        ],
+      },
+      {
+        h: "المهارات",
+        lines: ["[[إدارة العقود]] · [[تخطيط المخزون]] · [[SAP]]"],
+      },
+      {
+        h: "التعليم",
+        lines: ["بكالوريوس إدارة أعمال — جامعة (نموذج)، 2019"],
+      },
+    ],
+    read: ["البيانات", "الخبرة", "التعليم", "المهارات"],
+  },
+  en: {
+    initials: "SA",
+    name: "Sami Abdullah",
+    role: "Procurement Officer · Riyadh",
+    sections: [
+      {
+        h: "Experience",
+        lines: [
+          "Ran [[cost control]] on packaging spend and [[renegotiated]] supplier contracts.",
+          "Managed [[tenders]] and supplier evaluation for the Riyadh hub.",
+        ],
+      },
+      {
+        h: "Skills",
+        lines: ["[[Contract management]] · [[Inventory planning]] · [[SAP]]"],
+      },
+      {
+        h: "Education",
+        lines: ["BSc, Business Administration — 2019"],
+      },
+    ],
+    read: ["Contact", "Experience", "Education", "Skills"],
   },
 };
 
