@@ -1,0 +1,373 @@
+/* =====================================================================
+   MARKTEX — behaviour
+   - fills every [TOKEN] from CONFIG in assets/content.js
+   - EN / AR switch (RTL)
+   - request flow: hosted Tally form when FORM_URL is set,
+     otherwise the built-in form that composes one WhatsApp/email message
+   No frameworks, no build step, no network calls of its own.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var CFG = (typeof CONFIG !== 'undefined') ? CONFIG : {};
+  var EN = (typeof I18N_EN !== 'undefined') ? I18N_EN : {};
+  var lang = 'ar';
+  try { lang = localStorage.getItem('marktex-lang') || 'ar'; } catch (e) {}
+  var titleBase = document.title;
+  var descEl = document.querySelector('meta[name="description"]');
+  var descBase = descEl ? descEl.getAttribute('content') : '';
+
+  var PH_TEST = /\[[A-Z][A-Z0-9_]*\]/;
+  var PH_ALL = /\[([A-Z][A-Z0-9_]*)\]/g;
+
+  function cfg(key) {
+    var v = CFG[key];
+    if (v === undefined || v === null || v === '') return '';
+    if (typeof v === 'object') return String(v[lang] || v.en || '').trim();
+    return String(v).trim();
+  }
+  function t(key, fallback) {
+    if (lang === 'en' && EN[key]) return EN[key];
+    return fallback || '';
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------------- placeholders ---------------- */
+  function fillPlaceholders(root) {
+    var walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentElement;
+        if (!p || p.closest('script,style,.ph')) return NodeFilter.FILTER_REJECT;
+        return PH_TEST.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var frag = document.createDocumentFragment();
+      var last = 0, m;
+      PH_ALL.lastIndex = 0;
+      while ((m = PH_ALL.exec(text))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var token = m[1];
+        var value = cfg(token);
+        var span = document.createElement('span');
+        if (value) {
+          span.className = 'ph-filled';
+          span.textContent = value;
+        } else {
+          span.className = 'ph';
+          span.textContent = '[' + token + ']';
+          span.title = 'Placeholder: fill ' + token + ' in assets/content.js';
+        }
+        frag.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  /* ---------------- language ---------------- */
+  var originals = new Map();
+  var phOriginals = new Map();
+
+  function captureOriginals() {
+    $$('[data-i18n]').forEach(function (el) { originals.set(el, el.textContent); });
+    $$('[data-i18n-ph]').forEach(function (el) { phOriginals.set(el, el.getAttribute('placeholder') || ''); });
+  }
+
+  function applyLang(next, firstRun) {
+    lang = (next === 'ar') ? 'ar' : 'en';
+    var html = document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    $$('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var base = originals.has(el) ? originals.get(el) : el.textContent;
+      el.textContent = (lang === 'en' && EN[key]) ? EN[key] : base;
+    });
+    $$('[data-i18n-ph]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-ph');
+      var base = phOriginals.has(el) ? phOriginals.get(el) : '';
+      el.setAttribute('placeholder', (lang === 'en' && EN[key]) ? EN[key] : base);
+    });
+
+    document.title = (lang === 'en' && EN['meta.title']) ? EN['meta.title'] : titleBase;
+    if (descEl) descEl.setAttribute('content', (lang === 'en' && EN['meta.desc']) ? EN['meta.desc'] : descBase);
+
+    try { localStorage.setItem('marktex-lang', lang); } catch (e) {}
+
+    fillPlaceholders(document.body);
+    setupLinks();
+    renderHosted();
+    if (!firstRun) updateSummary();
+  }
+
+  /* ---------------- links ---------------- */
+  function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
+
+  function waLink(text) {
+    var num = digits(cfg('WHATSAPP'));
+    if (!num) return '';
+    var base = 'https://wa.me/' + num;
+    return text ? base + '?text=' + encodeURIComponent(text) : base;
+  }
+  function mailLink(subject, body) {
+    var to = cfg('EMAIL');
+    if (!to) return '';
+    var q = [];
+    if (subject) q.push('subject=' + encodeURIComponent(subject));
+    if (body) q.push('body=' + encodeURIComponent(body));
+    return 'mailto:' + to + (q.length ? '?' + q.join('&') : '');
+  }
+
+  function setupLinks() {
+    var wa = waLink('');
+    var mail = mailLink('', '');
+    var inUrl = cfg('LINKEDIN_URL');
+
+    [['#footWa', wa], ['#footMail', mail], ['#footIn', inUrl]].forEach(function (pair) {
+      var el = $(pair[0]);
+      if (!el) return;
+      if (pair[1]) { el.setAttribute('href', pair[1]); el.removeAttribute('aria-disabled'); }
+      else { el.setAttribute('href', '#'); el.setAttribute('aria-disabled', 'true'); }
+    });
+
+    var heroWa = $('[data-hero-wa]');
+    if (heroWa) {
+      var heroMsg = lang === 'ar'
+        ? 'مرحبًا ماركتكس، عايز أعدّل سيرتي الذاتية.'
+        : 'Hi Marktex, I would like a CV check.';
+      heroWa.setAttribute('href', waLink(heroMsg) || '#request');
+    }
+  }
+
+  /* ---------------- hosted (Tally) form ---------------- */
+  function formUrl() {
+    var url = cfg('FORM_URL');
+    if (lang === 'en' && cfg('FORM_URL_EN')) url = cfg('FORM_URL_EN');
+    return url;
+  }
+
+  function renderHosted() {
+    var hosted = $('#hostedFlow');
+    var local = $('#localFlow');
+    if (!hosted || !local) return;
+    var url = formUrl();
+    if (!url) {
+      hosted.hidden = true;
+      local.hidden = false;
+      var n1 = $('#step1'), n1h = $('#step1h');
+      if (n1) n1.hidden = false;
+      if (n1h) n1h.hidden = true;
+      $$('#summary [data-live]').forEach(function (el) { el.hidden = false; });
+      return;
+    }
+    hosted.hidden = false;
+    local.hidden = true;
+    var s1 = $('#step1'), s1h = $('#step1h');
+    if (s1) s1.hidden = true;
+    if (s1h) s1h.hidden = false;
+    $$('#summary [data-live]').forEach(function (el) { el.hidden = true; });
+
+    var open = $('#hostedOpen');
+    if (open) { open.setAttribute('href', url); open.hidden = false; }
+
+    var hostWa = $('#hostedWa');
+    if (hostWa) {
+      var msg = lang === 'ar'
+        ? 'مرحبًا ماركتكس، عايز أعدّل سيرتي الذاتية.'
+        : 'Hi Marktex, I would like a CV check.';
+      var link = waLink(msg);
+      if (link) { hostWa.setAttribute('href', link); hostWa.hidden = false; }
+      else { hostWa.hidden = true; }
+    }
+
+    var frame = $('#hostedFrame');
+    if (frame) {
+      var src = url;
+      if (/tally\.so\/embed\//.test(url) && url.indexOf('?') === -1) {
+        src = url + '?alignLeft=1&hideTitle=1&transparentBackground=1';
+      }
+      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+      frame.hidden = false;
+    }
+  }
+
+  /* ---------------- built-in form ---------------- */
+  var form = $('#requestForm');
+  var result = $('#result');
+  var resultText = $('#resultText');
+  var notReady = $('#notReady');
+
+  function fieldValue(name) {
+    var el = form ? form.elements[name] : null;
+    if (!el) return '';
+    if (el instanceof RadioNodeList || (el.length && !el.tagName)) {
+      var picked = form.querySelector('input[name="' + name + '"]:checked');
+      return picked ? picked.value : '';
+    }
+    return (el.value || '').trim();
+  }
+
+  function planInfo(value) {
+    if (!value || value === '0') return { name: t('req.pkgAny', 'مش متأكد، قولّي إنت'), price: '—' };
+    var label = '';
+    var card = form ? form.querySelector('.pick-card input[value="' + value + '"]') : null;
+    if (card && card.parentElement) {
+      var b = card.parentElement.querySelector('b');
+      if (b) label = (b.textContent || '').trim();
+    }
+    if (!label) label = t('p' + value + '.name', 'Package ' + value);
+    var price = [cfg('CURRENCY'), cfg('PRICE_' + value)].filter(Boolean).join(' ');
+    return { name: label, price: price || '—' };
+  }
+
+  function updateSummary() {
+    var info = planInfo(fieldValue('plan'));
+    var p = $('#sumPlan'), pr = $('#sumPrice');
+    if (p) p.textContent = info.name || '—';
+    if (pr) pr.textContent = info.price || '—';
+  }
+
+  function buildMessage() {
+    var L = {
+      head: lang === 'ar' ? 'طلب تعديل سيرة ذاتية — ماركتكس' : 'CV editing request — Marktex',
+      name: lang === 'ar' ? 'الاسم' : 'Name',
+      wa: lang === 'ar' ? 'واتساب' : 'WhatsApp',
+      email: lang === 'ar' ? 'الإيميل' : 'Email',
+      role: lang === 'ar' ? 'الوظيفة المستهدفة' : 'Target role',
+      country: lang === 'ar' ? 'بلد التقديم' : 'Applying in',
+      cvlang: lang === 'ar' ? 'لغة السيرة' : 'CV language',
+      plan: lang === 'ar' ? 'الباقة' : 'Package',
+      ad: lang === 'ar' ? 'إعلان الوظيفة' : 'Job ad',
+      cv: lang === 'ar' ? 'نص السيرة' : 'CV text',
+      notes: lang === 'ar' ? 'ملاحظات' : 'Notes',
+      next: lang === 'ar' ? 'هبعت ملف السيرة في المحادثة بعد الرسالة دي.' : 'I will send the CV file in this chat after this message.',
+      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق والسعر → التسليم خلال' : 'Next: confirm scope and price → delivery within'
+    };
+    var info = planInfo(fieldValue('plan'));
+    var lines = [L.head, ''];
+    function add(label, value) { if (value) lines.push(label + ': ' + value); }
+    add(L.name, fieldValue('name'));
+    add(L.wa, fieldValue('wa'));
+    add(L.email, fieldValue('email'));
+    add(L.role, fieldValue('role'));
+    add(L.country, fieldValue('country'));
+    add(L.cvlang, fieldValue('cvlang'));
+    add(L.plan, info.name + (info.price && info.price !== '—' ? ' (' + info.price + ')' : ''));
+    add(L.ad, fieldValue('ad'));
+    add(L.notes, fieldValue('notes'));
+    var cv = fieldValue('cv');
+    if (cv) {
+      lines.push('');
+      lines.push(L.cv + ':');
+      lines.push(cv.length > 1200 ? cv.slice(0, 1200) + ' …' : cv);
+    }
+    lines.push('');
+    lines.push(L.next);
+    var turn = cfg('TURNAROUND');
+    if (turn) lines.push(L.steps + ' ' + turn + '.');
+    return lines.join('\n');
+  }
+
+  function showResult(message) {
+    if (!result || !resultText) return;
+    updateSummary();
+    resultText.value = message;
+    var wa = waLink(message);
+    var mail = mailLink(lang === 'ar' ? 'طلب تعديل سيرة ذاتية — ماركتكس' : 'CV editing request — Marktex', message);
+    var sendWa = $('#sendWa'), sendMail = $('#sendMail');
+    if (sendWa) { if (wa) { sendWa.setAttribute('href', wa); sendWa.hidden = false; } else { sendWa.hidden = true; } }
+    if (sendMail) { if (mail) { sendMail.setAttribute('href', mail); sendMail.hidden = false; } else { sendMail.hidden = true; } }
+    if (notReady) notReady.hidden = !!(wa || mail);
+    result.hidden = false;
+    if (form) form.hidden = true;
+    var aside = $('#summary');
+    if (aside) aside.hidden = true;
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('#formError');
+      var missing = !fieldValue('name') || !fieldValue('wa') || !fieldValue('role');
+      if (err) err.hidden = !missing;
+      if (missing) {
+        var firstEmpty = ['name', 'wa', 'role'].filter(function (k) { return !fieldValue(k); })[0];
+        var el = form.elements[firstEmpty];
+        if (el && el.focus) el.focus();
+        return;
+      }
+      showResult(buildMessage());
+    });
+    form.addEventListener('change', updateSummary);
+    form.addEventListener('input', updateSummary);
+  }
+
+  var backBtn = $('#backBtn');
+  if (backBtn) backBtn.addEventListener('click', function () {
+    if (result) result.hidden = true;
+    var aside = $('#summary');
+    if (aside) aside.hidden = false;
+    if (form) { form.hidden = false; form.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+
+  var copyBtn = $('#copyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var text = resultText ? resultText.value : '';
+    var done = function () {
+      var old = copyBtn.textContent;
+      copyBtn.textContent = lang === 'ar' ? 'اتنسخت ✓' : 'Copied ✓';
+      setTimeout(function () { copyBtn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        if (resultText) { resultText.focus(); resultText.select(); }
+      });
+    } else if (resultText) {
+      resultText.focus(); resultText.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+
+  /* ---------------- package pickers ---------------- */
+  $$('[data-pick]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-pick');
+      var radio = form ? form.querySelector('input[name="plan"][value="' + value + '"]') : null;
+      if (radio) { radio.checked = true; updateSummary(); }
+      var target = $('#request');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ---------------- chrome ---------------- */
+  var navToggle = $('#navToggle');
+  if (navToggle) navToggle.addEventListener('click', function () {
+    var open = document.body.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $$('#nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.body.classList.remove('nav-open');
+      if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var langToggle = $('#langToggle');
+  if (langToggle) langToggle.addEventListener('click', function () {
+    applyLang(lang === 'ar' ? 'en' : 'ar');
+  });
+
+  /* ---------------- boot ---------------- */
+  captureOriginals();
+  applyLang(lang, true);
+  updateSummary();
+})();
