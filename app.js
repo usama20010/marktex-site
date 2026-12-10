@@ -103,6 +103,7 @@
 
     try { localStorage.setItem('marktex-lang', lang); } catch (e) {}
 
+    renderSample();
     fillPlaceholders(document.body);
     setupLinks();
     renderHosted();
@@ -348,10 +349,20 @@
   }
 
   function renderSample() {
-    var S = (typeof SAMPLE !== 'undefined') ? SAMPLE : null;
-    if (!S) return;
+    var ALL = (typeof SAMPLE !== 'undefined') ? SAMPLE : null;
+    if (!ALL) return;
+    var S = ALL[lang] || ALL.ar || ALL;
+    var dir = (lang === 'ar') ? 'rtl' : 'ltr';
 
     var before = $('#baBefore');
+    if (before) { before.setAttribute('dir', dir); before.setAttribute('lang', lang); }
+    var after = $('#baAfter');
+    if (after) { after.setAttribute('dir', dir); after.setAttribute('lang', lang); }
+    var pbEl = $('#baBeforeParsed');
+    if (pbEl && pbEl.parentElement) pbEl.parentElement.setAttribute('dir', dir);
+    var paEl = $('#baAfterParsed');
+    if (paEl && paEl.parentElement) paEl.parentElement.setAttribute('dir', dir);
+
     if (before && S.before) {
       var b = S.before;
       before.textContent = '';
