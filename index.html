@@ -51,37 +51,18 @@
         <a class="btn btn-primary" href="#request" data-hero-wa data-i18n="hero.cta1">ابعت سيرتك على واتساب</a>
         <a class="btn btn-ghost" href="#pricing" data-i18n="hero.cta2">شوف الباقات</a>
       </div>
-      <p class="micro" data-i18n="hero.micro">مصمم لسوق السعودية والإمارات · التسليم [TURNAROUND] · إحنا مش شركة توظيف</p>
+      <p class="micro" data-i18n="hero.micro">مصمم لسوق السعودية والإمارات · التسليم خلال [TURNAROUND] · إحنا مش شركة توظيف</p>
     </div>
 
     <div class="cv-demo" aria-hidden="true">
-      <div class="cv-demo__chrome"><i></i><i></i><i></i></div>
-      <div class="cv-page">
-        <div class="l w55 strong"></div>
-        <div class="l w35"></div>
-        <div class="gap"></div>
-        <div class="l w22 tag"></div>
-        <div class="l w92"></div>
-        <div class="l w88"></div>
-        <div class="l w74"></div>
-        <div class="gap"></div>
-        <div class="l w28 tag"></div>
-        <div class="l w90"></div>
-        <div class="l w82"></div>
-        <div class="l w60"></div>
-        <div class="gap"></div>
-        <div class="l w24 tag"></div>
-        <div class="l w86"></div>
-        <div class="l w70"></div>
-        <span class="scan"></span>
+      <div class="cv-demo__bar">
+        <i></i><i></i><i></i>
+        <span class="cv-demo__file">CV.pdf</span>
+        <span class="cv-ats"><span class="cv-ats__tick">✓</span>ATS</span>
       </div>
-      <div class="cv-read">
-        <span class="chip ok">Contact</span>
-        <span class="chip ok">Experience</span>
-        <span class="chip ok">Education</span>
-        <span class="chip ok">Skills</span>
-      </div>
+      <div class="cv-page" id="heroDoc"></div>
       <p class="cv-read__label" data-i18n="demo.label">اللي البرنامج بيقراه فعليًا</p>
+      <div class="cv-read" id="heroRead"></div>
     </div>
   </div>
 
@@ -187,7 +168,7 @@
 
     <div class="plans">
       <article class="plan" data-plan="1">
-        <h3 data-i18n="p1.name">إعادة بناء السيرة</h3>
+        <h3 data-plan-name="1">إعادة بناء السيرة</h3>
         <p class="plan-desc" data-i18n="p1.desc">سيرة واحدة، بصيغة يقراها نظام التتبع.</p>
         <p class="price"><span class="cur">[CURRENCY]</span> <span class="num">[PRICE_1]</span></p>
         <ul class="plan-list">
@@ -202,7 +183,7 @@
 
       <article class="plan plan-featured" data-plan="2">
         <span class="plan-badge" data-i18n="price.rec">الأكثر اختيارًا</span>
-        <h3 data-i18n="p2.name">السيرة + الوظيفة المستهدفة</h3>
+        <h3 data-plan-name="2">السيرة + الوظيفة المستهدفة</h3>
         <p class="plan-desc" data-i18n="p2.desc">إعادة بناء، وتوافق مع الوظيفة اللي بتقدم عليها.</p>
         <p class="price"><span class="cur">[CURRENCY]</span> <span class="num">[PRICE_2]</span></p>
         <ul class="plan-list">
@@ -216,7 +197,7 @@
       </article>
 
       <article class="plan" data-plan="3">
-        <h3 data-i18n="p3.name">حزمة البحث في الخليج</h3>
+        <h3 data-plan-name="3">حزمة البحث في الخليج</h3>
         <p class="plan-desc" data-i18n="p3.desc">لبحث نشط على أكتر من وظيفة في نفس الوقت.</p>
         <p class="price"><span class="cur">[CURRENCY]</span> <span class="num">[PRICE_3]</span></p>
         <ul class="plan-list">
@@ -269,7 +250,7 @@
       <details><summary data-i18n="faq.q1">إيه هو نظام التتبع ATS؟</summary><p data-i18n="faq.a1">برنامج بيستخدمه أصحاب العمل لجمع التقديمات وفلترتها. بيقرا سيرتك كنص، وبيستخرج بياناتك، وبيقارنها بإعلان الوظيفة. أغلب الشركات الكبيرة في السعودية والإمارات بتستخدم واحد.</p></details>
       <details><summary data-i18n="faq.q2">سيرتي هتعدّي كل الأنظمة؟</summary><p data-i18n="faq.a2">محدش يقدر يوعدك بكده. اللي بنعمله إننا نشيل التنسيق اللي بيكسر القراءة، ونستخدم لغة إعلان الوظيفة في الحاجات الحقيقية اللي عملتها. ده الجزء اللي في إيدك.</p></details>
       <details><summary data-i18n="faq.q3">بتشتغلوا بالعربي كمان؟</summary><p data-i18n="faq.a3">أيوه. السير العربية بتتظبط للقراءة من اليمين للشمال بنفس الهيكل النظيف، والسيرة ثنائية اللغة بتتسلم كمستندين منفصلين بدل مستند مزحوم.</p></details>
-      <details><summary data-i18n="faq.q4">بتاخد وقت قد إيه؟</summary><p data-i18n="faq.a4">التسليم [TURNAROUND] من لحظة ما نستلم سيرتك وإعلان الوظيفة.</p></details>
+      <details><summary data-i18n="faq.q4">بتاخد وقت قد إيه؟</summary><p data-i18n="faq.a4">التسليم خلال [TURNAROUND] من لحظة ما نستلم سيرتك وإعلان الوظيفة.</p></details>
       <details><summary data-i18n="faq.q5">محتاجين مني إيه؟</summary><p data-i18n="faq.a5">سيرتك الحالية بأي صيغة، وإعلان الوظيفة أو الدور والبلد اللي بتستهدفهم، ورقم واتساب. ولو عايز نعدّل بروفايل لينكدإن، ابعت اللينك.</p></details>
       <details><summary data-i18n="faq.q6">الدفع بيتم إزاي؟</summary><p data-i18n="faq.a6">الأسعار بـ [CURRENCY]. بنتفق على النطاق والسعر على واتساب الأول، وبعدها بنرتب الدفع معاك مباشرة. مفيش أي تحصيل ولا بيانات كارت على الموقع.</p></details>
       <details><summary data-i18n="faq.q7">مين بيشوف سيرتي؟</summary><p data-i18n="faq.a7">المحرر اللي شغال على ملفك بس. [DATA_POLICY]</p></details>
@@ -301,9 +282,9 @@
         <fieldset class="field field-plans">
           <legend data-i18n="req.package">الباقة اللي تهمك</legend>
           <div class="plan-picks">
-            <label class="pick-card"><input type="radio" name="plan" value="1"><span><b data-i18n="p1.name">إعادة بناء السيرة</b><em>[CURRENCY] [PRICE_1]</em></span></label>
-            <label class="pick-card"><input type="radio" name="plan" value="2"><span><b data-i18n="p2.name">السيرة + الوظيفة المستهدفة</b><em>[CURRENCY] [PRICE_2]</em></span></label>
-            <label class="pick-card"><input type="radio" name="plan" value="3"><span><b data-i18n="p3.name">حزمة البحث في الخليج</b><em>[CURRENCY] [PRICE_3]</em></span></label>
+            <label class="pick-card"><input type="radio" name="plan" value="1"><span><b data-plan-name="1">إعادة بناء السيرة</b><em>[CURRENCY] [PRICE_1]</em></span></label>
+            <label class="pick-card"><input type="radio" name="plan" value="2"><span><b data-plan-name="2">السيرة + الوظيفة المستهدفة</b><em>[CURRENCY] [PRICE_2]</em></span></label>
+            <label class="pick-card"><input type="radio" name="plan" value="3"><span><b data-plan-name="3">حزمة البحث في الخليج</b><em>[CURRENCY] [PRICE_3]</em></span></label>
             <label class="pick-card"><input type="radio" name="plan" value="0" checked><span><b data-i18n="req.pkgAny">مش متأكد، قولّي إنت</b><em data-i18n="req.pkgAny2">قولّي إيه المناسب</em></span></label>
           </div>
         </fieldset>
@@ -375,7 +356,7 @@
 
         <p class="form-error" id="formError" hidden data-i18n="req.err">اكتب اسمك ورقم واتساب والوظيفة اللي بتستهدفها الأول.</p>
         <button class="btn btn-primary btn-block btn-lg" type="submit" data-i18n="req.submit">كمّل على واتساب</button>
-        <p class="hint center" data-i18n="req.note">بنرد عادة [REPLY_TIME].</p>
+        <p class="hint center" data-i18n="req.note">بنرد عادة في خلال [REPLY_TIME].</p>
       </form>
       </div>
 
@@ -388,7 +369,7 @@
             <li id="step1" data-i18n="req.next1">ابعت الرسالة، وبعدها ارفق ملف السيرة في نفس المحادثة.</li>
             <li id="step1h" data-i18n="req.hostedStep1" hidden>املأ الفورم وارفع ملف السيرة هناك.</li>
             <li data-i18n="req.next2">بنأكد النطاق والسعر معاك.</li>
-            <li data-i18n="req.next3">التسليم [TURNAROUND] من تأكيد الطلب.</li>
+            <li data-i18n="req.next3">التسليم خلال [TURNAROUND] من تأكيد الطلب.</li>
           </ol></dd></div>
         </dl>
         <p class="pay-mini" data-i18n="req.payNote">مفيش أي تحصيل على الموقع. بنتفق على النطاق والسعر على واتساب، وبعدها بتدفع مباشرة.</p>
@@ -408,7 +389,7 @@
       <ol class="after-steps">
         <li data-i18n="req.next1">ابعت الرسالة، وبعدها ارفق ملف السيرة في نفس المحادثة.</li>
         <li data-i18n="req.next2">بنأكد النطاق والسعر معاك.</li>
-        <li data-i18n="req.next3">التسليم [TURNAROUND] من تأكيد الطلب.</li>
+        <li data-i18n="req.next3">التسليم خلال [TURNAROUND] من تأكيد الطلب.</li>
       </ol>
       <button class="btn btn-quiet" id="backBtn" type="button" data-i18n="req.back">عدّل الطلب</button>
     </div>
