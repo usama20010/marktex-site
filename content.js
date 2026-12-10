@@ -35,7 +35,7 @@ const CONFIG = {
 
   /* ---- مدد ووعود الخدمة ------------------------------------------- */
   // مدة التسليم، مثال: "48 hours"
-  TURNAROUND: "",
+  TURNAROUND: { en: "Within 1 day", ar: "خلال يوم" },
   // مدة الرد على رسايل واتساب، مثال: "a few hours"
   REPLY_TIME: { en: "Within minutes of your request", ar: "خلال دقائق من إرسال الطلب" },
   // عدد التعديلات المجانية في كل باقة
@@ -70,7 +70,7 @@ const I18N_EN = {
   "hero.sub": "Marktex rebuilds your CV in a clean, ATS-readable format and lines it up with the job you're applying for. Edited by a human, delivered as Word and PDF, in Arabic or English.",
   "hero.cta1": "Send your CV on WhatsApp",
   "hero.cta2": "See packages",
-  "hero.micro": "Built for Saudi and UAE hiring · delivery within [TURNAROUND] · we are not a recruitment agency",
+  "hero.micro": "Built for Saudi and UAE hiring · delivery time: [TURNAROUND] · we are not a recruitment agency",
   "demo.label": "What the software actually reads",
   "hero.strip1": "Arabic and English CVs",
   "hero.strip2": "Word and PDF files",
@@ -195,7 +195,7 @@ const I18N_EN = {
   "req.next1": "Send the message. Attach your CV file in the same chat.",
   "req.hostedStep1": "Fill in the form and attach your CV file there.",
   "req.next2": "We confirm the scope and the price with you.",
-  "req.next3": "Delivery within [TURNAROUND] of confirming the request.",
+  "req.next3": "Delivery: [TURNAROUND] from confirming the request.",
   "req.payNote": "Nothing is charged on this site. We agree the scope and price on WhatsApp, then you pay directly.",
   "req.ready": "Your message is ready",
   "req.readyLead": "Send it on WhatsApp or by email, then attach your CV file in the same place. Everything you typed is already in the message.",
