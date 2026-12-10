@@ -103,6 +103,7 @@
 
     try { localStorage.setItem('marktex-lang', lang); } catch (e) {}
 
+    fillCountries();
     renderSample();
     fillPlaceholders(document.body);
     setupLinks();
@@ -201,6 +202,51 @@
     }
   }
 
+  /* ---------------- country code + phone ---------------- */
+  function countryList() { return (typeof COUNTRIES !== 'undefined') ? COUNTRIES : []; }
+
+  function fillCountries() {
+    var sel = $('#f-cc');
+    if (!sel) return;
+    var keep = sel.value;
+    sel.textContent = '';
+    countryList().forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.dial;
+      o.textContent = '+' + c.dial + ' · ' + ((lang === 'ar') ? c.ar : c.en);
+      sel.appendChild(o);
+    });
+    if (keep) sel.value = keep;
+    if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+    sel.setAttribute('aria-label', t('req.ccLabel', 'مفتاح الدولة'));
+  }
+
+  function dialCode() {
+    var sel = $('#f-cc');
+    return sel ? sel.value : '';
+  }
+
+  function phoneDigits() {
+    var inp = $('#f-wa');
+    var raw = inp ? inp.value : '';
+    var d = raw.replace(/\D/g, '');
+    var cc = dialCode();
+    if (cc && d.indexOf(cc) === 0 && d.length - cc.length >= 7) d = d.slice(cc.length);
+    return d.replace(/^0+/, '');
+  }
+
+  function phoneIntl() {
+    var d = phoneDigits();
+    if (!d) return '';
+    var cc = dialCode();
+    return (cc ? '+' + cc + ' ' : '') + d;
+  }
+
+  function phoneValid() {
+    var d = phoneDigits();
+    return d.length >= 7 && d.length <= 12;
+  }
+
   /* ---------------- built-in form ---------------- */
   var form = $('#requestForm');
   var result = $('#result');
@@ -257,7 +303,7 @@
     var lines = [L.head, ''];
     function add(label, value) { if (value) lines.push(label + ': ' + value); }
     add(L.name, fieldValue('name'));
-    add(L.wa, fieldValue('wa'));
+    add(L.wa, phoneIntl());
     add(L.email, fieldValue('email'));
     add(L.role, fieldValue('role'));
     add(L.country, fieldValue('country'));
@@ -299,8 +345,16 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('#formError');
+      var perr = $('#phoneError');
       var missing = !fieldValue('name') || !fieldValue('wa') || !fieldValue('role');
+      if (perr) perr.hidden = true;
       if (err) err.hidden = !missing;
+      if (!missing && !phoneValid()) {
+        if (perr) perr.hidden = false;
+        var ph = $('#f-wa');
+        if (ph) ph.focus();
+        return;
+      }
       if (missing) {
         var firstEmpty = ['name', 'wa', 'role'].filter(function (k) { return !fieldValue(k); })[0];
         var el = form.elements[firstEmpty];
