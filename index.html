@@ -315,7 +315,11 @@
           </div>
           <div class="field">
             <label for="f-wa" data-i18n="req.wa">رقم واتساب</label>
-            <input id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="بصيغة دولية، مثال 9665xxxxxxxx" data-i18n-ph="req.waPh">
+            <div class="phone-row">
+              <select id="f-cc" name="cc" aria-label="Country code" data-i18n-aria="req.ccLabel"></select>
+              <input id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05x xxx xxxx" data-i18n-ph="req.waPh">
+            </div>
+            <p class="form-error" id="phoneError" hidden data-i18n="req.errPhone">الرقم ناقص. اكتبه من غير مفتاح الدولة، مثال 05x xxx xxxx.</p>
           </div>
         </div>
 
