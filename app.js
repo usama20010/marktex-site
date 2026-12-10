@@ -337,6 +337,83 @@
     }
   });
 
+
+  /* ---------------- before / after sample ---------------- */
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function renderSample() {
+    var S = (typeof SAMPLE !== 'undefined') ? SAMPLE : null;
+    if (!S) return;
+
+    var before = $('#baBefore');
+    if (before && S.before) {
+      var b = S.before;
+      before.textContent = '';
+      before.appendChild(mk('p', 'doc-title', b.docTitle));
+      before.appendChild(mk('div', 'ba-photo'));
+      before.appendChild(mk('p', 'doc-name', b.name));
+      (b.meta || []).forEach(function (m) { before.appendChild(mk('p', 'doc-meta', m)); });
+
+      var two = mk('div', 'mess-two');
+      var side = mk('div', 'mess-side');
+      side.appendChild(mk('p', 'doc-h', b.sideTitle));
+      (b.side || []).forEach(function (x) { side.appendChild(mk('p', 'doc-meta', x)); });
+      var main = mk('div', 'mess-main');
+      main.appendChild(mk('p', 'doc-t', b.block));
+      two.appendChild(side);
+      two.appendChild(main);
+      before.appendChild(two);
+
+      before.appendChild(mk('p', 'doc-h', b.tableTitle));
+      var grid = mk('div', 'ba-skill-grid');
+      (b.table || []).forEach(function (x) { grid.appendChild(mk('span', '', x)); });
+      before.appendChild(grid);
+
+      (b.footer || []).forEach(function (x) { before.appendChild(mk('p', 'doc-meta', x)); });
+
+      var pb = $('#baBeforeParsed');
+      if (pb) pb.textContent = b.parsed || '';
+    }
+
+    var after = $('#baAfter');
+    if (after && S.after) {
+      var a = S.after;
+      after.textContent = '';
+      var head = mk('div', 'clean-head');
+      head.appendChild(mk('p', 'doc-name', a.name));
+      if (a.fakeTag) head.appendChild(mk('span', 'doc-fake', a.fakeTag));
+      after.appendChild(head);
+      after.appendChild(mk('p', 'doc-role', a.role));
+
+      (a.sections || []).forEach(function (sec) {
+        after.appendChild(mk('p', 'doc-h', sec.title));
+        if (sec.type === 'exp' && sec.items) {
+          sec.items.forEach(function (it) {
+            var line = mk('p', 'doc-t exp-line');
+            line.appendChild(mk('strong', '', it.title + ' — ' + it.org));
+            line.appendChild(mk('span', 'doc-date', it.period));
+            after.appendChild(line);
+            if (it.bullets) {
+              var ul = mk('ul', 'doc-list');
+              it.bullets.forEach(function (x) { ul.appendChild(mk('li', '', x)); });
+              after.appendChild(ul);
+            }
+          });
+        } else if (sec.text) {
+          after.appendChild(mk('p', 'doc-t', sec.text));
+        }
+      });
+
+      var pa = $('#baAfterParsed');
+      if (pa) pa.textContent = a.parsed || '';
+    }
+  }
+
   /* ---------------- package pickers ---------------- */
   $$('[data-pick]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -368,6 +445,7 @@
 
   /* ---------------- boot ---------------- */
   captureOriginals();
+  renderSample();
   applyLang(lang, true);
   updateSummary();
 })();
