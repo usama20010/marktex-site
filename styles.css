@@ -288,6 +288,10 @@ body.nav-open .nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .field input:invalid:not(:placeholder-shown){border-color:#E3B5AE}
 .field-row{display:grid;gap:14px}
+.phone-row{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.phone-row select{width:auto;max-width:11.5rem;padding-inline:.55em;font-size:.88rem}
+.phone-row input{min-width:0}
+#phoneError{margin:8px 0 0}
 .hint{margin:7px 0 0;font-size:.78rem;color:var(--muted)}
 .hint.center{text-align:center;margin-top:10px}
 .plan-picks{display:grid;gap:8px}
