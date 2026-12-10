@@ -57,10 +57,6 @@
         var span = document.createElement('span');
         if (value) {
           span.className = 'ph-filled';
-          var isAr = /[\u0600-\u06FF]/.test(value);
-          span.setAttribute('dir', isAr ? 'rtl' : 'ltr');
-          span.style.direction = isAr ? 'rtl' : 'ltr';
-          span.style.unicodeBidi = 'isolate';
           span.textContent = value;
         } else {
           span.className = 'ph';
@@ -108,6 +104,8 @@
 
     fillCountries();
     renderSample();
+    renderHeroDoc();
+    renderPlanNames();
     fillPlaceholders(document.body);
     setupLinks();
     renderHosted();
@@ -266,17 +264,47 @@
     return (el.value || '').trim();
   }
 
-  function planInfo(value) {
-    if (!value || value === '0') return { name: t('req.pkgAny', 'مش متأكد، قولّي إنت'), price: '—' };
-    var label = '';
-    var card = form ? form.querySelector('.pick-card input[value="' + value + '"]') : null;
-    if (card && card.parentElement) {
-      var b = card.parentElement.querySelector('b');
-      if (b) label = (b.textContent || '').trim();
+  function fieldText(name) {
+    var el = form ? form.elements[name] : null;
+    if (!el || !el.options) return fieldValue(name);
+    var opt = el.options[el.selectedIndex];
+    var txt = opt ? String(opt.textContent || opt.text || '').trim() : '';
+    return txt || fieldValue(name);
+  }
+
+  /* اسم الباقة بييجي من PACKAGES في content.js — مش من نص الليبل */
+  function pkgName(value) {
+    var P = (typeof PACKAGES !== 'undefined') ? PACKAGES : null;
+    var entry = P ? P[value] : null;
+    if (entry) {
+      var n = (typeof entry === 'object') ? (entry[lang] || entry.ar || entry.en) : entry;
+      if (n && String(n).trim()) return String(n).trim();
     }
-    if (!label) label = t('p' + value + '.name', 'Package ' + value);
-    var price = [cfg('CURRENCY'), cfg('PRICE_' + value)].filter(Boolean).join(' ');
-    return { name: label, price: price || '—' };
+    return t('p' + value + '.name', '');
+  }
+
+  function renderPlanNames() {
+    $$('[data-plan-name]').forEach(function (el) {
+      var name = pkgName(el.getAttribute('data-plan-name'));
+      if (name) el.textContent = name;
+    });
+  }
+
+  function planInfo(value) {
+    if (!value || value === '0') {
+      return { name: t('req.pkgAny', 'مش متأكد، قولّي إنت'), price: '' };
+    }
+    var name = pkgName(value);
+    if (!name) {
+      var card = form ? form.querySelector('.pick-card input[value="' + value + '"]') : null;
+      if (card && card.parentElement) {
+        var b = card.parentElement.querySelector('b');
+        if (b) name = (b.textContent || '').trim();
+      }
+    }
+    var num = cfg('PRICE_' + value);
+    var price = num ? [cfg('CURRENCY'), num].filter(Boolean).join(' ') : '';
+    return { name: name || ('#' + value), price: price };
   }
 
   function updateSummary() {
@@ -295,25 +323,24 @@
       role: lang === 'ar' ? 'الوظيفة المستهدفة' : 'Target role',
       country: lang === 'ar' ? 'بلد التقديم' : 'Applying in',
       cvlang: lang === 'ar' ? 'لغة السيرة' : 'CV language',
-      plan: lang === 'ar' ? 'الباقة' : 'Package',
+      plan: lang === 'ar' ? 'الباقة المطلوبة' : 'Requested package',
       ad: lang === 'ar' ? 'إعلان الوظيفة' : 'Job ad',
       cv: lang === 'ar' ? 'نص السيرة' : 'CV text',
       notes: lang === 'ar' ? 'ملاحظات' : 'Notes',
       next: lang === 'ar' ? 'هبعت ملف السيرة في المحادثة بعد الرسالة دي.' : 'I will send the CV file in this chat after this message.',
-      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق والسعر → التسليم:' : 'Next: confirm scope and price → delivery:'
+      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق والسعر → التسليم خلال' : 'Next: confirm scope and price → delivery within'
     };
     var info = planInfo(fieldValue('plan'));
     var lines = [L.head, ''];
     function add(label, value) { if (value) lines.push(label + ': ' + value); }
-    function addLtr(label, value) { if (value) lines.push(label + ': ' + '\u2066' + value + '\u2069'); }
     add(L.name, fieldValue('name'));
-    addLtr(L.wa, phoneIntl());
-    addLtr(L.email, fieldValue('email'));
+    add(L.wa, '\u2066' + phoneIntl() + '\u2069');
+    add(L.email, fieldValue('email'));
     add(L.role, fieldValue('role'));
-    add(L.country, fieldValue('country'));
-    add(L.cvlang, fieldValue('cvlang'));
-    add(L.plan, info.name + (info.price && info.price !== '—' ? ' (' + info.price + ')' : ''));
-    addLtr(L.ad, fieldValue('ad'));
+    add(L.country, fieldText('country'));
+    add(L.cvlang, fieldText('cvlang'));
+    add(L.plan, info.name + (info.price ? ' (' + info.price + ')' : ''));
+    add(L.ad, fieldValue('ad'));
     add(L.notes, fieldValue('notes'));
     var cv = fieldValue('cv');
     if (cv) {
@@ -404,6 +431,53 @@
     if (cls) n.className = cls;
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
+  }
+
+  function heroLine(text) {
+    var p = document.createElement('p');
+    p.className = 'cv-line';
+    String(text).split(/\[\[|\]\]/).forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2 === 1) p.appendChild(mk('mark', '', part));
+      else p.appendChild(document.createTextNode(part));
+    });
+    return p;
+  }
+
+  function renderHeroDoc() {
+    var ALL = (typeof HERO_DOC !== 'undefined') ? HERO_DOC : null;
+    var host = $('#heroDoc');
+    if (!ALL || !host) return;
+    var d = ALL[lang] || ALL.ar;
+    host.textContent = '';
+
+    var head = mk('div', 'cv-head');
+    head.appendChild(mk('span', 'cv-mono', d.initials));
+    var id = mk('span', 'cv-id');
+    id.appendChild(mk('b', 'cv-name', d.name));
+    id.appendChild(mk('span', 'cv-role', d.role));
+    head.appendChild(id);
+    host.appendChild(head);
+
+    (d.sections || []).forEach(function (sec) {
+      var box = mk('div', 'cv-sec');
+      box.appendChild(mk('span', 'cv-h', sec.h));
+      (sec.lines || []).forEach(function (line) { box.appendChild(heroLine(line)); });
+      host.appendChild(box);
+    });
+
+    host.appendChild(mk('span', 'scan'));
+
+    var read = $('#heroRead');
+    if (read) {
+      read.textContent = '';
+      (d.read || []).forEach(function (x) {
+        var c = mk('span', 'chip ok');
+        c.appendChild(mk('i', 'chip-tick', '\u2713'));
+        c.appendChild(document.createTextNode(x));
+        read.appendChild(c);
+      });
+    }
   }
 
   function renderSample() {
