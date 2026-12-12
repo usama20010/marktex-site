@@ -292,7 +292,7 @@
 
   function planInfo(value) {
     if (!value || value === '0') {
-      return { name: t('req.pkgAny', 'مش متأكد، قولّي إنت'), price: '' };
+      return { name: t('req.pkgAny', 'مش متأكد، قولّي إنت') };
     }
     var name = pkgName(value);
     if (!name) {
@@ -302,16 +302,13 @@
         if (b) name = (b.textContent || '').trim();
       }
     }
-    var num = cfg('PRICE_' + value);
-    var price = num ? [cfg('CURRENCY'), num].filter(Boolean).join(' ') : '';
-    return { name: name || ('#' + value), price: price };
+    return { name: name || ('#' + value) };
   }
 
   function updateSummary() {
     var info = planInfo(fieldValue('plan'));
-    var p = $('#sumPlan'), pr = $('#sumPrice');
+    var p = $('#sumPlan');
     if (p) p.textContent = info.name || '—';
-    if (pr) pr.textContent = info.price || '—';
   }
 
   function buildMessage() {
@@ -328,7 +325,7 @@
       cv: lang === 'ar' ? 'نص السيرة' : 'CV text',
       notes: lang === 'ar' ? 'ملاحظات' : 'Notes',
       next: lang === 'ar' ? 'هبعت ملف السيرة في المحادثة بعد الرسالة دي.' : 'I will send the CV file in this chat after this message.',
-      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق والسعر → التسليم خلال' : 'Next: confirm scope and price → delivery within'
+      steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق → التسليم خلال' : 'Next: confirm scope → delivery within'
     };
     var info = planInfo(fieldValue('plan'));
     var lines = [L.head, ''];
@@ -339,7 +336,7 @@
     add(L.role, fieldValue('role'));
     add(L.country, fieldText('country'));
     add(L.cvlang, fieldText('cvlang'));
-    add(L.plan, info.name + (info.price ? ' (' + info.price + ')' : ''));
+    add(L.plan, info.name);
     add(L.ad, fieldValue('ad'));
     add(L.notes, fieldValue('notes'));
     var cv = fieldValue('cv');
