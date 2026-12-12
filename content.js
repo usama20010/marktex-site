@@ -18,13 +18,6 @@ const CONFIG = {
   // صفحة لينكدإن الشركة (رابط كامل)
   LINKEDIN_URL: "",
 
-  /* ---- الأسعار ---------------------------------------------------- */
-  // الأسعار: أرقام بس
-  PRICE_1: "", // باقة CV Rebuild
-  PRICE_2: "", // باقة CV + Target Role
-  PRICE_3: "", // باقة Gulf Job Pack
-  // العملة، مثال: "USD"
-  CURRENCY: "",
   /* ---- الفورم ------------------------------------------------ */
   // لينك فورم Tally بالعربي (من Share → Copy link). سيبها فاضية لو لسه مش جاهز:
   // الموقع هيستخدم الفورم المدمج اللي بيبني رسالة واتساب/إيميل كاملة.
@@ -106,7 +99,7 @@ const I18N_EN = {
   "ba.disclaimer": "These samples are for illustration only. Real client CVs are never used in our marketing.",
   "price.kicker": "Packages",
   "price.title": "Pick the level of help you need.",
-  "price.lead": "Prices are in [CURRENCY]. Nothing is charged on this site: we agree the scope and the price with you on WhatsApp first.",
+  "price.lead": "Nothing is charged on this site: we agree the scope with you on WhatsApp first.",
   "p1.desc": "One CV, rebuilt to be read by software.",
   "p1.f1": "Single-column, ATS-safe layout",
   "p1.f2": "Standard headings and date format",
@@ -127,7 +120,7 @@ const I18N_EN = {
   "p3.f3": "LinkedIn profile rewrite",
   "p3.f4": "Priority delivery",
   "p3.f5": "Free revisions: [REVISIONS_3]",
-  "price.note": "Prices are one-time. You confirm the scope on WhatsApp first, and payment is arranged there afterwards. This site never takes a payment.",
+  "price.note": "You confirm the scope on WhatsApp first, and payment is arranged there afterwards. This site never takes a payment.",
   "no.kicker": "Straight answer",
   "no.title": "What we don't promise",
   "no.1t": "Interviews or offers",
@@ -151,7 +144,7 @@ const I18N_EN = {
   "faq.q5": "What do you need from me?",
   "faq.a5": "Your current CV in any format, the job ad or the role and country you're targeting, and a WhatsApp number. If you want your LinkedIn profile rewritten, send the link.",
   "faq.q6": "How does payment work?",
-  "faq.a6": "Prices are in [CURRENCY]. We agree the scope and the price on WhatsApp first, then arrange payment with you directly. Nothing is charged on this site and there is no card form here.",
+  "faq.a6": "We agree the scope on WhatsApp first, then arrange payment with you directly. Nothing is charged on this site and there is no card form here.",
   "faq.q7": "Who sees my CV?",
   "faq.a7": "Only the editor working on your file. [DATA_POLICY]",
   "req.kicker": "Request",
@@ -192,13 +185,12 @@ const I18N_EN = {
   "req.note": "We usually reply within [REPLY_TIME].",
   "req.sumTitle": "Your request",
   "req.sumPlan": "Package",
-  "req.sumPrice": "Price",
   "req.sumSteps": "Next steps",
   "req.next1": "Send the message. Attach your CV file in the same chat.",
   "req.hostedStep1": "Fill in the form and attach your CV file there.",
-  "req.next2": "We confirm the scope and the price with you.",
+  "req.next2": "We confirm the scope with you.",
   "req.next3": "Delivery within [TURNAROUND] of confirming the request.",
-  "req.payNote": "Nothing is charged on this site. We agree the scope and price on WhatsApp, then you pay directly.",
+  "req.payNote": "Nothing is charged on this site. We agree the scope on WhatsApp, then you pay directly.",
   "req.ready": "Your message is ready",
   "req.readyLead": "Send it on WhatsApp or by email, then attach your CV file in the same place. Everything you typed is already in the message.",
   "req.sendWa": "Open WhatsApp",
